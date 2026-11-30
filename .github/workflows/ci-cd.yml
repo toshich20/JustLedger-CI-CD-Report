@@ -1,4 +1,4 @@
-name: CI
+name: CI/CD
 
 on:
   push:
@@ -16,5 +16,14 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-      - name: Verify
+      - name: Build and test
         run: mvn -B verify
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: justledger-build
+          path: |
+            target/*.jar
+            target/surefire-reports/
+          if-no-files-found: error
+          retention-days: 30
