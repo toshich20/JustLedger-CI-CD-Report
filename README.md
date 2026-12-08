@@ -16,6 +16,41 @@ java -cp target/classes Main
 
 Приложение запускается в терминале и работает в цикле до команды `0`. Пользователи хранятся в памяти приложения, поэтому после перезапуска их нужно зарегистрировать заново. Кошелёк каждого пользователя сохраняется в `data/<логин>.txt` при выходе и загружается при следующем входе.
 
+## Docker
+
+Образ публикуется в Docker Hub:
+
+```text
+docker.io/toshich20/justledger-ci-cd-report
+```
+
+Используются теги:
+
+- `latest` — последняя сборка ветки `master`;
+- `sha-<short>` — версия, привязанная к короткому SHA коммита.
+
+Локальная сборка и запуск:
+
+```bash
+docker build -t justledger:local .
+docker run --rm -it justledger:local
+```
+
+Загрузка опубликованного образа и запуск:
+
+```bash
+docker pull docker.io/toshich20/justledger-ci-cd-report:latest
+docker run --rm -it docker.io/toshich20/justledger-ci-cd-report:latest
+```
+
+Неинтерактивная проверка запуска:
+
+```bash
+printf '1\nanton\nsecret\n0\n' | docker run --rm -i docker.io/toshich20/justledger-ci-cd-report:latest
+```
+
+Docker-джоба запускается после успешной сборки и тестов. Публикация образа выполняется только при пуше в `master`; на pull request образ собирается без push. Для входа в Docker Hub используются секреты `DOCKERHUB_USERNAME` и `DOCKERHUB_TOKEN`.
+
 ## Команды
 
 В меню команда выбирается номером; `help` или `h` показывает справку в любом меню.
